@@ -87,7 +87,7 @@ Visita `http://localhost:3000` para ver Cinerama en acción.
 
 ## Solución de Problemas
 
-¿Tienes problemas? Consulta nuestras [Preguntas Frecuentes](FAQ-ES) o [crea un issue](https://github.com/tu-usuario/cinerama/issues) en GitHub.
+¿Tienes problemas? Consulta nuestras [Preguntas Frecuentes](FAQ-ES) o [crea un issue](https://github.com/BruGeth/Cinerama/issues) en GitHub.
 
 ---
 
