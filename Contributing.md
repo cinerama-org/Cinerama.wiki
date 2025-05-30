@@ -12,7 +12,7 @@ This guide explains how to contribute correctly to the repository, including bra
 - [Pull Request structure](#️-suggested-pull-request-structure)
 - [Pull Request Review Process](#-pull-request-review-process)
 - [Development Guidelines](#-development-guidelines)
-  - [Code Quality Standards](#code-quality-standards)<!--  - [Testing Requirements](#testing-requirements) -->
+  - [Code Quality Standards](#code-quality-standards)
   - [Documentation Requirements](#documentation-requirements)
 - [Project Structure](#-project-structure)
 - [Bug Reports](#-bug-reports)
@@ -76,12 +76,10 @@ docs: update README with deployment instructions
 > 🔤 **Everything must be done in English**: branch names, commits, PRs.
 
 ## 🧩 Steps to collaborate
-<!--
-![Git Flow Diagram](https://via.placeholder.com/600x400/2196F3/FFFFFF?text=Git+Flow+Steps)
--->
+
 1. **Clone the repository (if you haven't already)**
    ```bash
-   git clone https://github.com/your-organization/cinerama.git
+   git clone https://github.com/BruGeth/Cinerama.git
    cd cinerama
    ```
 
@@ -124,38 +122,53 @@ docs: update README with deployment instructions
 ## 🛠️ Suggested Pull Request structure
 
 ```markdown
-📦 Description
-This Draft Pull Request sets up the initial structure for the User authentication flow in the backend.
+## 📌 Description
 
-It includes:
-- User Entity definition
-- User Repository with methods to find by email and verification code
-- DTOs for user registration, login, and verification
+Please include a summary of the change and the related issue.  
+Also mention any context or dependencies if relevant.
 
-✅ Changes Made
-- Created User entity under com.cinerama.backend.entity.
-- Created UserRepository under com.cinerama.backend.repository.
-- Created DTOs: RegisterRequest, LoginRequest, and VerificationRequest.
+Closes: #<issue-number>
 
-🛠️ Pending Tasks
-- Implement AuthService for business logic.
-- Implement AuthController for REST endpoints.
-- Configure Spring Security.
-- Mock email sending.
+---
 
-🚧 Current Status
-PR is currently a Draft.
-Initial entity and data access layers are completed.
+## ✅ Checklist
 
-📋 Notes
-Password encryption using BCryptPasswordEncoder will be added.
-Email sending is planned to be mocked first.
+- [ ] Code compiles and runs correctly
+- [ ] All existing and new tests pass
+- [ ] Follows coding conventions/style
+- [ ] No unnecessary console.logs or commented code
+- [ ] Proper error handling implemented
+- [ ] Responsive design (if applicable)
+- [ ] Connected to backend (if required)
+
+---
+
+## 🧪 How to Test
+
+1. Go to `...`
+2. Click on `...`
+3. Observe `...`
+
+Provide clear steps or test credentials if needed.
+
+---
+
+## 📷 Screenshots (if UI was changed)
+
+| Before | After |
+|--------|-------|
+| ![before](url) | ![after](url) |
+
+---
+
+## 💬 Additional Notes
+
+- Any concerns, future improvements, or technical debt to be aware of?
+
 ```
 
 ## 🔍 Pull Request Review Process
-<!--
-![PR Review Process](https://via.placeholder.com/600x300/4CAF50/FFFFFF?text=PR+Review+Process)
--->
+
 ### For Contributors:
 1. Add @Brugeth as reviewer
 2. Wait for review and fix requested changes
@@ -178,47 +191,13 @@ Email sending is planned to be mocked first.
 - **Include unit tests for new features**
 - **Keep functions small and focused**
 - **Use meaningful variable names**
-<!--
-### Testing Requirements
 
-```bash
-# Run all tests before submitting PR
-npm test
-
-# Run specific test file
-npm test -- --testPathPattern=auth
-
-# Run tests with coverage
-npm run test:coverage
-```
--->
 ### Documentation Requirements
 
 - Update README.md if adding new features
 - Add JSDoc comments for new functions
 - Update API documentation for new endpoints
 - Include examples in code comments
-
-## 🚀 Project Structure
-
-```
-cinerama/
-├── frontend/                 # React frontend
-│   ├── src/
-│   │   ├── components/      # Reusable components
-│   │   ├── pages/           # Page components
-│   │   ├── services/        # API services
-│   │   └── utils/           # Utility functions
-│   └── public/
-├── backend/                 # Spring Boot backend
-│   ├── src/main/java/
-│   │   ├── controller/      # REST controllers
-│   │   ├── service/         # Business logic
-│   │   ├── repository/      # Data access
-│   │   └── entity/          # JPA entities
-│   └── src/test/
-└── docs/                    # Documentation
-```
 
 ## 🐛 Bug Reports
 
@@ -231,30 +210,8 @@ When reporting bugs, please include:
 5. **Screenshots** if applicable
 6. **Environment details** (OS, browser, versions)
 
-### Bug Report Template
-
-```markdown
-**Bug Description**
-A clear description of what the bug is.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
-
-**Expected Behavior**
-A clear description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Environment:**
-- OS: [e.g. Windows 10, macOS Big Sur]
-- Browser: [e.g. Chrome 91, Firefox 89]
-- Node.js version: [e.g. 16.14.0]
-```
+> **Bug reports and feature requests should be created as GitHub Issues.**  
+> When creating a new issue, you can select the appropriate template (bug report or feature request) directly from the GitHub "New Issue" page in the repository.
 
 ## 🌟 Feature Requests
 
