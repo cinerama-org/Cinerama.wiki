@@ -122,48 +122,48 @@ docs: actualizar README con instrucciones de despliegue
 ## 🛠️ Estructura sugerida para Pull Requests
 
 ```markdown
-## 📌 Descripción
+## 📌 Description
 
-Incluye un resumen del cambio y el issue relacionado.  
-Menciona también cualquier contexto o dependencia relevante.
+Please include a summary of the change and the related issue.  
+Also mention any context or dependencies if relevant.
 
-Closes: #<número-del-issue>
+Closes: #<issue-number>
 
 ---
 
 ## ✅ Checklist
 
-- [ ] El código compila y corre correctamente
-- [ ] Todas las pruebas existentes y nuevas pasan
-- [ ] Sigue las convenciones/estilo del proyecto
-- [ ] Sin console.logs innecesarios ni código comentado
-- [ ] Manejo adecuado de errores implementado
-- [ ] Diseño responsivo (si aplica)
-- [ ] Conectado al backend (si es necesario)
+- [ ] Code compiles and runs correctly
+- [ ] All existing and new tests pass
+- [ ] Follows coding conventions/style
+- [ ] No unnecessary console.logs or commented code
+- [ ] Proper error handling implemented
+- [ ] Responsive design (if applicable)
+- [ ] Connected to backend (if required)
 
 ---
 
-## 🧪 Cómo probar
+## 🧪 How to Test
 
-1. Ve a `...`
-2. Haz clic en `...`
-3. Observa `...`
+1. Go to `...`
+2. Click on `...`
+3. Observe `...`
 
-Proporciona pasos claros o credenciales de prueba si es necesario.
+Provide clear steps or test credentials if needed.
 
 ---
 
-## 📷 Capturas de pantalla (si hubo cambios en UI)
+## 📷 Screenshots (if UI was changed)
 
-| Antes | Después |
-|-------|---------|
+| Before | After |
+|--------|-------|
 | ![before](url) | ![after](url) |
 
 ---
 
-## 💬 Notas adicionales
+## 💬 Additional Notes
 
-- ¿Alguna preocupación, mejoras futuras o deuda técnica a considerar?
+- Any concerns, future improvements, or technical debt to be aware of?
 
 ```
 
@@ -187,10 +187,132 @@ Proporciona pasos claros o credenciales de prueba si es necesario.
 ### Estándares de calidad de código
 
 - **Sigue convenciones de nombres consistentes**
-- **Escribe comentarios significativos**
+- **Escribe comentarios significativos** (ver [Buenas prácticas para comentarios](#buenas-prácticas-para-comentarios))
 - **Incluye pruebas unitarias para nuevas funcionalidades**
 - **Mantén funciones pequeñas y enfocadas**
 - **Usa nombres de variables descriptivos**
+
+### Buenas prácticas para comentarios
+
+Los comentarios deben explicar el **"por qué"**, no el **"qué"**. El código debe ser autoexplicativo primero.
+
+#### Para Java/Spring Boot
+
+**Usa JavaDoc para APIs públicas:**
+```java
+/**
+ * Processes movie booking and updates seat availability
+ * @param bookingRequest booking details including movie, seats, and user info
+ * @param paymentMethod selected payment method
+ * @return booking confirmation with transaction details
+ * @throws BookingException if booking fails due to seat unavailability
+ * @throws PaymentException if payment processing fails
+ */
+@Transactional
+public BookingResult processMovieBooking(BookingRequest bookingRequest, PaymentMethod paymentMethod) {
+    // Implementation
+}
+```
+
+**Comenta decisiones de negocio complejas:**
+```java
+// Apply 20% discount for students as per cinema policy CP-2024-15
+// Valid only for movies before 6 PM on weekdays
+if (isStudentDiscount(user) && isEligibleForStudentDiscount(showtime)) {
+    applyStudentDiscount(booking, 0.20);
+}
+```
+
+**Explica configuraciones específicas de Spring:**
+```java
+@Configuration
+public class SecurityConfig {
+    
+    // Disable CSRF for REST APIs since we use JWT tokens
+    // JWT tokens are stateless and don't require CSRF protection
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http
+            .csrf().disable()
+            .build();
+    }
+}
+```
+
+#### Para React/JavaScript
+
+**Comenta hooks complejos y efectos:**
+```javascript
+useEffect(() => {
+    // Debounce movie search to avoid excessive API calls
+    // while user is typing in the search box
+    const timeoutId = setTimeout(() => {
+        if (searchQuery.length >= 3) {
+            searchMovies(searchQuery);
+        }
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
+}, [searchQuery]);
+```
+
+**Explica lógica de renderizado condicional compleja:**
+```javascript
+const SeatSelector = ({ movie, showtime }) => {
+    // Show different seat colors based on availability and pricing
+    // Premium seats cost 50% more and are highlighted differently
+    const shouldShowPremiumSeats = movie.hasLuxurySeating && 
+                                  showtime.isPeakHour;
+    
+    return (
+        <div>
+            {shouldShowPremiumSeats && <PremiumSeatLegend />}
+            {/* rest of component */}
+        </div>
+    );
+};
+```
+
+**Documenta props complejas con JSDoc:**
+```javascript
+/**
+ * Movie booking summary component
+ * @param {Object} props
+ * @param {Array<Seat>} props.selectedSeats - Array of selected seat objects
+ * @param {Movie} props.movie - Movie details object
+ * @param {Showtime} props.showtime - Selected showtime information
+ * @param {Function} props.onBookingConfirm - Callback when booking is confirmed
+ */
+const BookingSummary = ({ selectedSeats, movie, showtime, onBookingConfirm }) => {
+    // Implementation
+};
+```
+
+#### Prácticas a evitar
+
+**❌ No comentes código obvio:**
+```java
+// BAD
+int totalSeats = 0; // initialize total seats to 0
+totalSeats++; // increment seat counter
+
+// GOOD - code is self-explanatory
+int availableSeats = 0;
+availableSeats++;
+```
+
+**❌ No dejes código comentado sin explicación:**
+```javascript
+// BAD
+// const oldPriceCalculation = basePrice * 0.8;
+const finalPrice = calculateMovieTicketPrice(basePrice, discounts);
+
+// BETTER - if you need to keep it
+// Old calculation kept for reference until new pricing
+// algorithm is validated in production (ticket #CIN-456)
+// const oldPriceCalculation = basePrice * 0.8;
+const finalPrice = calculateMovieTicketPrice(basePrice, discounts);
+```
 
 ### Requisitos de documentación
 
@@ -198,6 +320,8 @@ Proporciona pasos claros o credenciales de prueba si es necesario.
 - Agrega comentarios JSDoc para nuevas funciones
 - Actualiza la documentación de la API para nuevos endpoints
 - Incluye ejemplos en los comentarios del código
+- Comenta decisiones de arquitectura o lógica de negocio compleja
+- Explica algoritmos no triviales o cálculos específicos del dominio cinematográfico
 
 ## 🐛 Reportes de bugs
 
