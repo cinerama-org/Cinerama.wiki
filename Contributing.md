@@ -187,17 +187,141 @@ Provide clear steps or test credentials if needed.
 ### Code Quality Standards
 
 - **Follow consistent naming conventions**
-- **Write meaningful comments**
+- **Write meaningful comments** (see [Best Practices for Comments](#best-practices-for-comments))
 - **Include unit tests for new features**
 - **Keep functions small and focused**
-- **Use meaningful variable names**
+- **Use descriptive variable names**
+
+### Best Practices for Comments
+
+Comments should explain the **"why"**, not the **"what"**. Code should be self-explanatory first.
+
+#### For Java/Spring Boot
+
+**Use JavaDoc for public APIs:**
+```java
+/**
+ * Processes movie booking and updates seat availability
+ * @param bookingRequest booking details including movie, seats, and user info
+ * @param paymentMethod selected payment method
+ * @return booking confirmation with transaction details
+ * @throws BookingException if booking fails due to seat unavailability
+ * @throws PaymentException if payment processing fails
+ */
+@Transactional
+public BookingResult processMovieBooking(BookingRequest bookingRequest, PaymentMethod paymentMethod) {
+    // Implementation
+}
+```
+
+**Comment on complex business decisions:**
+```java
+// Apply 20% discount for students as per cinema policy CP-2024-15
+// Valid only for movies before 6 PM on weekdays
+if (isStudentDiscount(user) && isEligibleForStudentDiscount(showtime)) {
+    applyStudentDiscount(booking, 0.20);
+}
+```
+
+**Explain specific Spring configurations:**
+```java
+@Configuration
+public class SecurityConfig {
+    
+    // Disable CSRF for REST APIs since we use JWT tokens
+    // JWT tokens are stateless and don't require CSRF protection
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http
+            .csrf().disable()
+            .build();
+    }
+}
+```
+
+#### For React/JavaScript
+
+**Comment on complex hooks and effects:**
+```javascript
+useEffect(() => {
+    // Debounce movie search to avoid excessive API calls
+    // while user is typing in the search box
+    const timeoutId = setTimeout(() => {
+        if (searchQuery.length >= 3) {
+            searchMovies(searchQuery);
+        }
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
+}, [searchQuery]);
+```
+
+**Explain complex conditional rendering logic:**
+```javascript
+const SeatSelector = ({ movie, showtime }) => {
+    // Show different seat colors based on availability and pricing
+    // Premium seats cost 50% more and are highlighted differently
+    const shouldShowPremiumSeats = movie.hasLuxurySeating && 
+                                  showtime.isPeakHour;
+    
+    return (
+        <div>
+            {shouldShowPremiumSeats && <PremiumSeatLegend />}
+            {/* rest of component */}
+        </div>
+    );
+};
+```
+
+**Document complex props with JSDoc:**
+```javascript
+/**
+ * Movie booking summary component
+ * @param {Object} props
+ * @param {Array<Seat>} props.selectedSeats - Array of selected seat objects
+ * @param {Movie} props.movie - Movie details object
+ * @param {Showtime} props.showtime - Selected showtime information
+ * @param {Function} props.onBookingConfirm - Callback when booking is confirmed
+ */
+const BookingSummary = ({ selectedSeats, movie, showtime, onBookingConfirm }) => {
+    // Implementation
+};
+```
+
+#### Practices to Avoid
+
+**❌ Do not comment obvious code:**
+```java
+// BAD
+int totalSeats = 0; // initialize total seats to 0
+totalSeats++; // increment seat counter
+
+// GOOD - code is self-explanatory
+int availableSeats = 0;
+availableSeats++;
+```
+
+**❌ Do not leave commented-out code without explanation:**
+```javascript
+// BAD
+// const oldPriceCalculation = basePrice * 0.8;
+const finalPrice = calculateMovieTicketPrice(basePrice, discounts);
+
+// BETTER - if you need to keep it
+// Old calculation kept for reference until new pricing
+// algorithm is validated in production (ticket #CIN-456)
+// const oldPriceCalculation = basePrice * 0.8;
+const finalPrice = calculateMovieTicketPrice(basePrice, discounts);
+```
 
 ### Documentation Requirements
 
-- Update README.md if adding new features
+- Update README.md if you add new features
 - Add JSDoc comments for new functions
 - Update API documentation for new endpoints
 - Include examples in code comments
+- Comment on architectural decisions or complex business logic
+- Explain non-trivial algorithms or calculations specific to the cinema domain
 
 ## 🐛 Bug Reports
 
